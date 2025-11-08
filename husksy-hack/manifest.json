@@ -1,0 +1,25 @@
+{
+    "manifest_version": 3,
+    "name": "RewardRouter - Maximize Your Rewards",
+    "version": "1.0",
+    "description": "Optimize every purchase with the best credit card and cashback portal",
+    "permissions": ["activeTab", "storage"],
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+      }
+    },
+    "content_scripts": [
+      {
+        "matches": ["*://*.amazon.com/*", "*://*.target.com/*", "*://*.walmart.com/*", "*://*.bestbuy.com/*", "*://*.thenorthface.com/*", "*://*.delta.com/*"],
+        "js": ["content.js"],
+        "css": ["styles.css"]
+      }
+    ],
+    "background": {
+      "service_worker": "background.js"
+    }
+  }

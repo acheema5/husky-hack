@@ -1,0 +1,244 @@
+#rewardrouter-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 360px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    animation: slideIn 0.3s ease-out;
+    overflow-y: auto;
+  }
+  
+  @keyframes slideIn {
+    from {
+      transform: translateY(100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .rr-container {
+    padding: 0;
+  }
+  
+  .rr-header {
+    background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .rr-logo {
+    font-size: 20px;
+  }
+  
+  .rr-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  
+  .rr-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .rr-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  .rr-content {
+    padding: 20px;
+    max-height: calc(80vh - 60px);
+    overflow-y: auto;
+  }
+  
+  .rr-loading {
+    text-align: center;
+    color: #5f6368;
+    padding: 20px 0;
+  }
+  
+  .rr-header-text {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  
+  .rr-merchant {
+    font-size: 14px;
+    color: #5f6368;
+    margin-bottom: 4px;
+  }
+  
+  .rr-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #202124;
+  }
+  
+  .rr-best-highlight {
+    background: linear-gradient(135deg, #0f9d58 0%, #34a853 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  .rr-best-badge {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    opacity: 0.95;
+  }
+  
+  .rr-best-card-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  
+  .rr-best-cashback {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .rr-rankings {
+    margin-bottom: 12px;
+  }
+  
+  .rr-rankings-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5f6368;
+    margin-bottom: 10px;
+  }
+  
+  .rr-ranked-card {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  
+  .rr-ranked-card:hover {
+    background: #f1f3f4;
+  }
+  
+  .rr-ranked-card.rr-best-card {
+    background: #e8f5e9;
+    border-color: #0f9d58;
+    box-shadow: 0 2px 4px rgba(15, 157, 88, 0.2);
+  }
+  
+  .rr-rank-number {
+    width: 28px;
+    height: 28px;
+    background: #dadce0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: #5f6368;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  
+  .rr-best-card .rr-rank-number {
+    background: #0f9d58;
+    color: white;
+  }
+  
+  .rr-card-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .rr-card-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #202124;
+    margin-bottom: 2px;
+  }
+  
+  .rr-card-rate {
+    font-size: 12px;
+    color: #5f6368;
+  }
+  
+  .rr-card-cashback {
+    text-align: right;
+    margin-left: 12px;
+  }
+  
+  .rr-cashback-amount {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f9d58;
+  }
+  
+  .rr-cashback-label {
+    font-size: 10px;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .rr-tip {
+    background: #e8f0fe;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1a73e8;
+    line-height: 1.5;
+  }
+  
+  .rr-setup {
+    text-align: center;
+    padding: 10px 0;
+  }
+  
+  .rr-setup p {
+    color: #5f6368;
+    margin-bottom: 15px;
+  }
+  
+  .rr-btn {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .rr-btn:hover {
+    background: #1557b0;
+  }

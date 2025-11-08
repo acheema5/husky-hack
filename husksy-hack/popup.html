@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 450px;
+      max-height: 600px;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      overflow: hidden;
+    }
+    
+    .header {
+      padding: 15px 20px;
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      color: white;
+    }
+    
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .container {
+      padding: 20px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    
+    .card-section {
+      margin-bottom: 20px;
+    }
+    
+    .card-section h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #202124;
+    }
+    
+    .add-card-btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+      font-weight: 500;
+    }
+    
+    .add-card-btn:hover {
+      background: #1557b0;
+    }
+    
+    .card-list {
+      margin-top: 10px;
+    }
+    
+    .card-item {
+      background: #f8f9fa;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .card-item-content {
+      flex: 1;
+    }
+    
+    .card-name {
+      font-weight: 600;
+      color: #202124;
+      font-size: 14px;
+    }
+    
+    .card-rewards {
+      font-size: 12px;
+      color: #5f6368;
+    }
+    
+    .card-remove-btn {
+      background: #ea4335;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+    
+    .card-remove-btn:hover {
+      background: #c5221f;
+    }
+    
+    /* Search and Filter UI */
+    .search-section {
+      margin-top: 20px;
+      border-top: 1px solid #e8eaed;
+      padding-top: 20px;
+    }
+    
+    .search-bar {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+    
+    .search-bar:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+    }
+    
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-select {
+      flex: 1;
+      min-width: 120px;
+      padding: 8px 10px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 13px;
+      background: white;
+      cursor: pointer;
+    }
+    
+    .filter-select:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+    
+    .card-database {
+      max-height: 350px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+    
+    .database-card {
+      background: white;
+      border: 1px solid #e8eaed;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+    
+    .database-card:hover {
+      border-color: #1a73e8;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .database-card.added {
+      background: #e8f5e9;
+      border-color: #0f9d58;
+    }
+    
+    .card-logo {
+      width: 48px;
+      height: 32px;
+      background: #f1f3f4;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #5f6368;
+      flex-shrink: 0;
+    }
+    
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .card-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+    
+    .card-issuer {
+      font-size: 11px;
+      color: #5f6368;
+      margin-bottom: 4px;
+    }
+    
+    .card-rewards-info {
+      font-size: 12px;
+      color: #0f9d58;
+      font-weight: 500;
+    }
+    
+    .card-annual-fee {
+      font-size: 11px;
+      color: #ea4335;
+      margin-top: 2px;
+    }
+    
+    .card-add-btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    
+    .card-add-btn:hover {
+      background: #1557b0;
+    }
+    
+    .card-add-btn:disabled {
+      background: #0f9d58;
+      cursor: not-allowed;
+    }
+    
+    .card-add-btn.added {
+      background: #0f9d58;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 30px 20px;
+      color: #5f6368;
+      font-size: 14px;
+    }
+    
+    .optimize-section {
+      background: #e8f0fe;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    
+    .recommendation {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+    
+    .savings {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0f9d58;
+      margin: 10px 0;
+    }
+    
+    .strategy {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .step {
+      margin: 8px 0;
+    }
+    
+    .step-number {
+      background: #1a73e8;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+    
+    .analyzing {
+      text-align: center;
+      padding: 20px;
+      color: #5f6368;
+    }
+    
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #e8eaed;
+    }
+    
+    .tab-btn {
+      padding: 8px 16px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-size: 14px;
+      color: #5f6368;
+      font-weight: 500;
+    }
+    
+    .tab-btn.active {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <h2>💳 RewardRouter</h2>
+    </div>
+    
+    <div id="setupView" style="display: block;">
+      <div class="container">
+        <div class="tab-buttons">
+          <button class="tab-btn active" id="myCardsTab">My Cards</button>
+          <button class="tab-btn" id="browseTab">Browse Cards</button>
+        </div>
+        
+        <div id="myCardsView">
+          <div class="card-section">
+            <h3>Your Credit Cards</h3>
+            <div id="cardList" class="card-list">
+              <!-- Cards will be added here -->
+            </div>
+          </div>
+        </div>
+        
+        <div id="browseView" style="display: none;">
+          <div class="search-section">
+            <input type="text" class="search-bar" id="searchInput" placeholder="🔍 Search cards by name...">
+            
+            <div class="filter-row">
+              <select class="filter-select" id="issuerFilter">
+                <option value="">All Issuers</option>
+                <option value="Sound Credit Union">Sound Credit Union</option>
+                <option value="Chase">Chase</option>
+                <option value="Amex">American Express</option>
+                <option value="Discover">Discover</option>
+                <option value="Citi">Citi</option>
+                <option value="Capital One">Capital One</option>
+                <option value="Bank of America">Bank of America</option>
+                <option value="Wells Fargo">Wells Fargo</option>
+              </select>
+              
+              <select class="filter-select" id="rewardTypeFilter">
+                <option value="">All Types</option>
+                <option value="cashback">Cashback</option>
+                <option value="points">Points</option>
+                <option value="travel">Travel</option>
+              </select>
+              
+              <select class="filter-select" id="sortFilter">
+                <option value="popular">Most Popular</option>
+                <option value="cashback">Best Cashback</option>
+                <option value="no-fee">No Annual Fee</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
+            </div>
+            
+            <div id="cardDatabase" class="card-database">
+              <!-- Cards will be rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="optimizeView" style="display: none;">
+      <div class="container">
+        <div class="analyzing">
+          <p>🔍 Analyzing this purchase...</p>
+        </div>
+        <div id="results"></div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
